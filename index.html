@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sereno Hotel Barcelona</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <!-- Custom Tailwind config (matches React version) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Montserrat', 'sans-serif'],
+            'serif': ['Playfair Display', 'serif'],
+          },
+          colors: {
+            'brand-accent': '#58BDAE',
+            'brand-dark': '#000000',
+            'brand-light': '#ffffff',
+            'brand-gray': '#9B9B9B',
+          }
+        },
+      },
+    }
+  </script>
+  <!-- Custom CSS (minor animations, modal) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased">
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-transparent">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="text-white text-2xl font-serif font-bold tracking-wider">The Sereno</a>
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center gap-6">
+          <nav class="flex items-center space-x-6">
+            <!-- Nav item with dropdown -->
+            <div class="group relative">
+              <a href="#" class="text-white hover:text-brand-gray transition-colors duration-300 flex items-center gap-1 font-semibold uppercase text-sm tracking-wider py-6">Hotel</a>
+              <div class="absolute top-full left-1/2 -translate-x-1/2 w-56 bg-brand-dark text-brand-gray opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 p-2 shadow-lg">
+                <div class="flex flex-col space-y-1">
+                  <a href="#" class="block px-4 py-2 hover:text-white text-sm">Services</a>
+                  <a href="#" class="block px-4 py-2 hover:text-white text-sm">Facilities</a>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="text-white hover:text-brand-gray transition-colors duration-300 font-semibold uppercase text-sm tracking-wider py-6">Rooms</a>
+            <a href="#" class="text-white hover:text-brand-gray transition-colors duration-300 font-semibold uppercase text-sm tracking-wider py-6">Eat & Drink</a>
+            <a href="#" class="text-white hover:text-brand-gray transition-colors duration-300 font-semibold uppercase text-sm tracking-wider py-6">Experiences</a>
+            <a href="#" class="text-white hover:text-brand-gray transition-colors duration-300 font-semibold uppercase text-sm tracking-wider py-6">Photos</a>
+          </nav>
+        </div>
+        <!-- Right side: book button & mobile toggle -->
+        <div class="flex items-center">
+          <div class="hidden lg:block">
+            <button id="book-header" class="book-btn bg-brand-accent text-white font-semibold uppercase text-sm px-6 h-20 hover:bg-opacity-80 transition-colors duration-300">Book</button>
+          </div>
+          <div class="lg:hidden">
+            <button id="menu-btn" class="text-white p-2">
+              <span class="sr-only">Open menu</span>
+              <!-- Hamburger icon -->
+              <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+              </svg>
+              <!-- Close icon (hidden by default) -->
+              <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu (hidden by default) -->
+    <div id="mobile-menu" class="lg:hidden bg-brand-dark h-screen hidden">
+      <nav class="flex flex-col space-y-4 p-4 text-center">
+        <a href="#" class="text-white font-semibold text-lg py-2">Hotel</a>
+        <a href="#" class="text-white font-semibold text-lg py-2">Rooms</a>
+        <a href="#" class="text-white font-semibold text-lg py-2">Eat & Drink</a>
+        <a href="#" class="text-white font-semibold text-lg py-2">Experiences</a>
+        <a href="#" class="text-white font-semibold text-lg py-2">Photos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Fixed bottom book button (mobile) -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 z-40">
+    <button id="book-bottom" class="book-btn w-full bg-brand-accent text-white font-semibold uppercase text-sm py-4 rounded-md shadow-lg">Book Now</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-50 z-10"></div>
+    <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover">
+      <source src="https://player.vimeo.com/progressive_redirect/playback/1154357526/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=1010bab1442617df89362bcf61894374a7ef1937cfa607b8b2f182f6b53f74f8" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="relative z-20 text-center px-4 flex flex-col items-center">
+      <div class="mb-8">
+        <h1 class="text-5xl md:text-7xl font-serif font-bold tracking-wider uppercase">The Sereno Hotel</h1>
+        <p class="mt-4 text-lg md:text-xl font-sans tracking-wide">Passeig de Gràcia, Barcelona</p>
+      </div>
+      <button id="book-hero" class="book-btn bg-brand-accent text-white font-semibold uppercase text-sm px-8 py-3 hover:bg-opacity-80 transition-colors duration-300 hidden md:block">Book Now</button>
+    </div>
+    <!-- Bottom icon bar -->
+    <div class="absolute bottom-0 left-0 right-0 z-20 pb-8 lg:pb-0">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex justify-around lg:justify-center lg:gap-12 bg-black/30 backdrop-blur-sm p-4 rounded-lg lg:rounded-none lg:bg-transparent lg:backdrop-blur-none">
+          <!-- Offers -->
+          <a href="#" class="flex flex-col sm:flex-row items-center gap-2 text-white hover:text-brand-gray transition-colors duration-300 group">
+            <div class="w-6 h-6 text-brand-accent group-hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" /></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider">Offers</span>
+          </a>
+          <!-- Services -->
+          <a href="#" class="flex flex-col sm:flex-row items-center gap-2 text-white hover:text-brand-gray transition-colors duration-300 group">
+            <div class="w-6 h-6 text-brand-accent group-hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25" /></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider">Services</span>
+          </a>
+          <!-- Map -->
+          <a href="#" class="flex flex-col sm:flex-row items-center gap-2 text-white hover:text-brand-gray transition-colors duration-300 group">
+            <div class="w-6 h-6 text-brand-accent group-hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider">Map</span>
+          </a>
+          <!-- Gallery -->
+          <a href="#" class="flex flex-col sm:flex-row items-center gap-2 text-white hover:text-brand-gray transition-colors duration-300 group">
+            <div class="w-6 h-6 text-brand-accent group-hover:text-white transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider">Gallery</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro & Benefits (BrandStory) -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left column -->
+        <div>
+          <p class="font-semibold text-brand-accent uppercase tracking-wider mb-2">An oasis in the heart of the city</p>
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mb-6">Where Timeless Elegance Meets Modern Luxury</h2>
+          <div class="space-y-4 text-gray-600">
+            <p>Nestled on the prestigious Passeig de Gràcia, The Sereno Hotel is an oasis of tranquility amidst the vibrant pulse of Barcelona.</p>
+            <p>Our philosophy is rooted in providing a bespoke experience, where every detail is curated to ensure your utmost comfort. From our artfully designed suites to our serene rooftop terrace, discover a sanctuary crafted for the discerning traveler.</p>
+          </div>
+          <button id="book-intro" class="book-btn mt-8 bg-brand-accent text-white font-semibold uppercase text-sm px-8 py-3 hover:bg-opacity-80 transition-colors duration-300">Check Availability</button>
+        </div>
+        <!-- Right column: Benefits grid -->
+        <div class="p-8 bg-gray-50 rounded-lg">
+          <h3 class="text-2xl font-serif font-bold text-brand-dark text-center mb-6">Benefits</h3>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <!-- Benefit items (icons + labels) -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.63 2.131A14.98 14.98 0 0 0 3.47 14.37m12.12 0v-4.8" /></svg></div>
+              <span class="text-sm font-semibold">Social Wine Hour</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" /></svg></div>
+              <span class="text-sm font-semibold">Free Bikes</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm4.5 0c0 .414-.168.75-.375.75S13.5 10.164 13.5 9.75s.168-.75.375-.75.375.336.375.75Z" /></svg></div>
+              <span class="text-sm font-semibold">Pet Lovers</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 3h.008v.008H8.25v-.008Zm0 3h.008v.008H8.25v-.008Zm3-6h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm3-6h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm-9-6h.008v.008H8.25v-.008Zm0 3h.008v.008H8.25v-.008Zm0 3h.008v.008H8.25v-.008Z" /></svg></div>
+              <span class="text-sm font-semibold">Yoga Mat in Room</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.042A5.25 5.25 0 0 1 12 13.5h0a5.25 5.25 0 0 1 3.712 1.542M16.5 18.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-9 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm6-6a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg></div>
+              <span class="text-sm font-semibold">Complimentary WiFi</span>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <div class="w-10 h-10 mb-2 text-brand-accent"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg></div>
+              <span class="text-sm font-semibold">Fitness Center</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Destinations (Rooms) -->
+  <section class="bg-brand-dark py-16 md:py-24">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1: Rooms -->
+        <a href="#" class="relative block group overflow-hidden aspect-[3/4]">
+          <img src="https://kimptonvividorahotel.com/content/thumbs/507_676/content/imgsxml/panel_destacadosx3/1.suitegotic405.jpg" alt="Rooms" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 text-white">
+            <h3 class="text-3xl font-serif font-bold mb-2">Rooms</h3>
+            <p class="text-gray-300 mb-4">Design rooms in the heart of Barcelona.</p>
+            <div class="flex items-center gap-2 font-semibold text-sm uppercase tracking-wider">
+              <span>See more</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </div>
+          </div>
+        </a>
+        <!-- Card 2: Bars & Restaurants -->
+        <a href="#" class="relative block group overflow-hidden aspect-[3/4]">
+          <img src="https://kimptonvividorahotel.com/content/thumbs/507_676/content/imgsxml/panel_destacadosx3/faunamenu2189.jpg" alt="Bars & Restaurants" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 text-white">
+            <h3 class="text-3xl font-serif font-bold mb-2">Bars & Restaurants</h3>
+            <p class="text-gray-300 mb-4">Savor gastronomy like a true local.</p>
+            <div class="flex items-center gap-2 font-semibold text-sm uppercase tracking-wider">
+              <span>See more</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </div>
+          </div>
+        </a>
+        <!-- Card 3: Bleisure -->
+        <a href="#" class="relative block group overflow-hidden aspect-[3/4]">
+          <img src="https://kimptonvividorahotel.com/content/thumbs/507_676/content/imgsxml/panel_destacadosx3/-mfa4580417.jpg" alt="Bleisure" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 text-white">
+            <h3 class="text-3xl font-serif font-bold mb-2">Bleisure</h3>
+            <p class="text-gray-300 mb-4">Tailor-made meetings and events.</p>
+            <div class="flex items-center gap-2 font-semibold text-sm uppercase tracking-wider">
+              <span>See more</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Spotlight (Experiences) -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="lg:order-last">
+          <img src="https://kimptonvividorahotel.com/content/thumbs/666_466/content/imgsxml/galerias/panel_galeriatexto/1/hkvpiscinanit0745low-2841646ff21ef4c4424a6f1ed050f9ee.jpg" alt="Rooftop pool at night" class="w-full h-full object-cover rounded-lg shadow-xl">
+        </div>
+        <div>
+          <div class="flex items-center gap-4 mb-4">
+            <span class="bg-gray-100 text-brand-dark font-semibold px-3 py-1 rounded-full text-sm">Rooftop Bar</span>
+            <span class="text-sm text-gray-500">Mon - Sun: From 12 PM</span>
+          </div>
+          <h2 class="text-4xl font-serif font-bold text-brand-dark mb-4">Terraza de Vivi</h2>
+          <p class="text-gray-600 leading-relaxed">
+            From the highest rooftop in the Gothic Quarter, with panoramic views over central Barcelona. Welcome to Terraza de Vivi, our rooftop with a pool and bar, a sophisticated outdoor space filled with elegant design, lush local greenery, and the perfect atmosphere to socialize and relax.
+          </p>
+          <button class="mt-6 bg-brand-dark text-white font-semibold uppercase text-sm px-8 py-3 hover:bg-brand-accent transition-colors duration-300">Discover</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers (Attractions) -->
+  <section class="relative py-16 md:py-32 text-white bg-cover bg-center" style="background-image: url('https://kimptonvividorahotel.com/content/thumbs/1920_1080/content/imgsxml/panel_ofertas/b-kimpton-terrace-am-m0a8460-f1987.jpg');">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Offer Card 1 -->
+        <div class="bg-black/30 backdrop-blur-sm p-8 rounded-lg flex flex-col h-full">
+          <p class="text-sm font-semibold tracking-widest uppercase text-brand-accent mb-2">What to do</p>
+          <h3 class="text-2xl font-serif font-bold mb-4 flex-grow">Romantic Getaway</h3>
+          <p class="text-gray-300 mb-6">Share special moments in an intimate and sophisticated setting, with thoughtful details created to turn every moment into an unforgettable memory.</p>
+          <a href="#" class="mt-auto bg-brand-light text-brand-dark font-semibold uppercase text-sm px-8 py-3 self-start hover:bg-brand-accent hover:text-white transition-colors duration-300">Learn More</a>
+        </div>
+        <!-- Offer Card 2 -->
+        <div class="bg-black/30 backdrop-blur-sm p-8 rounded-lg flex flex-col h-full">
+          <p class="text-sm font-semibold tracking-widest uppercase text-brand-accent mb-2">What to do</p>
+          <h3 class="text-2xl font-serif font-bold mb-4 flex-grow">5* Buffet Breakfast</h3>
+          <p class="text-gray-300 mb-6">Start the day with energy. Enjoy an unlimited buffet breakfast with a careful selection of fresh, seasonal, and locally sourced products.</p>
+          <a href="#" class="mt-auto bg-brand-light text-brand-dark font-semibold uppercase text-sm px-8 py-3 self-start hover:bg-brand-accent hover:text-white transition-colors duration-300">Learn More</a>
+        </div>
+        <!-- Offer Card 3 -->
+        <div class="bg-black/30 backdrop-blur-sm p-8 rounded-lg flex flex-col h-full">
+          <p class="text-sm font-semibold tracking-widest uppercase text-brand-accent mb-2">What to do</p>
+          <h3 class="text-2xl font-serif font-bold mb-4 flex-grow">Brunch with Mimosas</h3>
+          <p class="text-gray-300 mb-6">Enjoy an exclusive brunch at our rooftop, with free-flow Mimosas and Bloody Marys, delicious à la carte dishes, and unbeatable city views.</p>
+          <a href="#" class="mt-auto bg-brand-light text-brand-dark font-semibold uppercase text-sm px-8 py-3 self-start hover:bg-brand-accent hover:text-white transition-colors duration-300">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="bg-brand-dark text-white pt-16 pb-8">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+          <div class="md:col-span-4">
+            <h3 class="text-2xl font-serif font-bold mb-4">The Sereno Hotel</h3>
+            <div class="space-y-2 text-brand-gray">
+              <p>Passeig de Gràcia 113, Barcelona</p>
+              <p>Tel. (+34) 987 654 321</p>
+              <p>reservations@serenohotel.com</p>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <h4 class="font-semibold tracking-wider uppercase mb-4">Explore</h4>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-brand-gray hover:text-white transition-colors duration-300">About Us</a></li>
+              <li><a href="#" class="text-brand-gray hover:text-white transition-colors duration-300">Careers</a></li>
+              <li><a href="#" class="text-brand-gray hover:text-white transition-colors duration-300">Press</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-2">
+            <h4 class="font-semibold tracking-wider uppercase mb-4">Legal</h4>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-brand-gray hover:text-white transition-colors duration-300">Privacy Policy</a></li>
+              <li><a href="#" class="text-brand-gray hover:text-white transition-colors duration-300">Terms of Use</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-4 flex md:justify-end">
+            <div class="flex space-x-4">
+              <a href="#" class="text-brand-gray hover:text-brand-accent transition-colors duration-300"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+              <a href="#" class="text-brand-gray hover:text-brand-accent transition-colors duration-300"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+              <a href="#" class="text-brand-gray hover:text-brand-accent transition-colors duration-300"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.797 2.013 10.15 2 12.315 2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm6.406-11.845a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z" clip-rule="evenodd" /></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm mb-4 sm:mb-0">&copy; <span id="current-year"></span> The Sereno Hotel. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal (hidden by default) -->
+  <div id="booking-modal" class="fixed inset-0 z-[100] hidden justify-center lg:justify-end" role="dialog" aria-modal="true">
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/50"></div>
+    <div class="relative bg-brand-dark text-white w-full max-w-2xl lg:max-w-md m-0 lg:m-4 lg:mt-24 h-full lg:h-auto lg:rounded-lg shadow-2xl p-8 animate-slide-in">
+      <button id="close-modal" class="absolute top-4 right-4 text-white hover:text-brand-gray">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <form class="space-y-4" onsubmit="event.preventDefault();">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-white mb-1 uppercase">Arrival</label>
+            <div class="relative">
+              <input type="date" id="arrival-date" class="w-full bg-transparent border-2 border-white/30 rounded-md py-3 px-3 transition focus:border-brand-accent focus:ring-0">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-white mb-1 uppercase">Departure</label>
+            <div class="relative">
+              <input type="date" id="departure-date" class="w-full bg-transparent border-2 border-white/30 rounded-md py-3 px-3 transition focus:border-brand-accent focus:ring-0">
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="text-center">
+            <label class="block text-sm font-semibold text-white mb-1 uppercase">Adults</label>
+            <select class="w-full bg-transparent border-2 border-white/30 rounded-md py-3 px-3 transition focus:border-brand-accent focus:ring-0 appearance-none text-center">
+              <option class="bg-brand-dark">1</option>
+              <option class="bg-brand-dark" selected>2</option>
+              <option class="bg-brand-dark">3</option>
+            </select>
+          </div>
+          <div class="text-center">
+            <label class="block text-sm font-semibold text-white mb-1 uppercase">Children</label>
+            <select class="w-full bg-transparent border-2 border-white/30 rounded-md py-3 px-3 transition focus:border-brand-accent focus:ring-0 appearance-none text-center">
+              <option class="bg-brand-dark" selected>0</option>
+              <option class="bg-brand-dark">1</option>
+              <option class="bg-brand-dark">2</option>
+            </select>
+          </div>
+          <div class="text-center">
+            <label class="block text-sm font-semibold text-white mb-1 uppercase">Rooms</label>
+            <select class="w-full bg-transparent border-2 border-white/30 rounded-md py-3 px-3 transition focus:border-brand-accent focus:ring-0 appearance-none text-center">
+              <option class="bg-brand-dark" selected>1</option>
+              <option class="bg-brand-dark">2</option>
+              <option class="bg-brand-dark">3</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col items-center">
+          <button type="submit" class="w-full bg-brand-accent text-white font-bold py-4 px-4 rounded-md hover:bg-opacity-80 transition-all duration-300 uppercase">Check Availability</button>
+          <p class="mt-2 text-sm text-brand-gray">Best rates. <span class="text-white">always</span></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
